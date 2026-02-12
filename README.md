@@ -27,9 +27,9 @@ Create a `.env` file in the root directory. You can use `.env.example` as a temp
 |----------|-------------|---------|
 | `PORT` | The port the application runs on | `3000` |
 | `DATABASE_URL` | PostgreSQL connection string | `postgresql://user:password@localhost:5432/db_name` |
-| `POSTGRES_USER` | Database user (for Docker) | `well_user` |
-| `POSTGRES_PASSWORD` | Database password (for Docker) | `strongpassword123` |
-| `POSTGRES_DB` | Database name (for Docker) | `well_vantage_db` |
+| `POSTGRES_USER` | Database user (for Docker) | `user` |
+| `POSTGRES_PASSWORD` | Database password (for Docker) | `password` |
+| `POSTGRES_DB` | Database name (for Docker) | `db_name` |
 | `JWT_SECRET` | Secret key for signing JWT tokens | `your_jwt_secret` |
 | `GOOGLE_CLIENT_ID` | Google OAuth Client ID | `your_google_client_id` |
 | `GOOGLE_CLIENT_SECRET` | Google OAuth Client Secret | `your_google_client_secret` |
