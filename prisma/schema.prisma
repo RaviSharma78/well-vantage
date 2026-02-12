@@ -1,0 +1,85 @@
+generator client {
+    provider      = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+    id               String    @id @default(uuid())
+    email            String    @unique
+    name             String?
+    googleId         String?   @unique
+    password         String?
+    avatar           String?
+    refreshTokenHash String?
+    lastLoginAt      DateTime?
+    createdAt        DateTime  @default(now())
+    updatedAt        DateTime  @updatedAt
+    workouts         Workout[]
+    sessions         Session[]
+    bookings         Booking[]
+}
+
+model Workout {
+    id          String       @id @default(uuid())
+    title       String
+    description String?
+    userId      String
+    user        User         @relation(fields: [userId], references: [id])
+    days        WorkoutDay[]
+    createdAt   DateTime     @default(now())
+    updatedAt   DateTime     @updatedAt
+    sessions    Session[]
+}
+
+model WorkoutDay {
+    id        String            @id @default(uuid())
+    title     String // e.g., "Day 1 - Chest"
+    dayNumber Int
+    workoutId String
+    workout   Workout           @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+    exercises WorkoutExercise[]
+}
+
+model WorkoutExercise {
+    id           String     @id @default(uuid())
+    name         String
+    sets         Int?
+    reps         String? // String to allow ranges like "5-8"
+    description  String?
+    workoutDayId String
+    workoutDay   WorkoutDay @relation(fields: [workoutDayId], references: [id], onDelete: Cascade)
+}
+
+model Session {
+    id        String    @id @default(uuid())
+    name      String
+    startTime String // HH:mm
+    endTime   String // HH:mm
+    startDate DateTime // YYYY-MM-DD
+    endDate   DateTime? // YYYY-MM-DD (Optional, for repeating sessions)
+    repeat    Boolean   @default(false)
+    userId    String
+    user      User      @relation(fields: [userId], references: [id])
+    workoutId String
+    workout   Workout   @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+    bookings  Booking[]
+}
+
+model Booking {
+    id        String   @id @default(uuid())
+    sessionId String
+    session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+    userId    String // Client who booked
+    user      User     @relation(fields: [userId], references: [id])
+    date      DateTime // The specific date of the booking
+    status    String   @default("CONFIRMED") // CONFIRMED, CANCELLED
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
