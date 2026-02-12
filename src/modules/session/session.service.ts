@@ -8,7 +8,7 @@ import { CreateSessionDto } from './dto/create-session.dto';
 
 @Injectable()
 export class SessionService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService) { }
 
   async create(createSessionDto: CreateSessionDto, userId: string) {
     const { workoutId, name, startTime, endTime, date, repeat, endDate } =
@@ -47,21 +47,18 @@ export class SessionService {
         startTime,
         endTime,
         startDate: new Date(date),
-        endDate: endDate ? new Date(endDate) : null,
+        endDate: repeat && endDate ? new Date(endDate) : null,
         repeat,
         userId,
       },
     });
-    console.log('Created session:', session);
     return session;
   }
 
   async findByWorkoutId(workoutId: string) {
-    console.log('Finding sessions for workoutId:', workoutId);
     const sessions = await this.prisma.session.findMany({
       where: { workoutId },
     });
-    console.log('Found sessions:', sessions);
     return sessions;
   }
 }
